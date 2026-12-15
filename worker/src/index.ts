@@ -15,7 +15,8 @@ function hexId(): string {
   let id = "evt_";
   const bytes = new Uint8Array(8);
   crypto.getRandomValues(bytes);
-  for (const b of bytes) {
+  for (let i = 0; i < bytes.length; i++) {
+    const b = bytes[i];
     id += HEX[b >> 4] + HEX[b & 15];
   }
   return id;
