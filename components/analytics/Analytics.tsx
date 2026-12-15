@@ -31,9 +31,13 @@ export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
       const w = window as unknown as { clarity?: ClarityStub };
       w.clarity =
         w.clarity ||
-        function (this: ClarityStub, ...args: unknown[]): void {
-          (this.q = this.q || []).push(args);
-        };
+        (() => {
+          const stub = function (...args: unknown[]): void {
+            stub.q.push(args);
+          } as ClarityStub;
+          stub.q = [];
+          return stub;
+        })();
 
       const script = document.createElement("script");
       script.src = `https://www.clarity.ms/tag/${clarityId}`;
