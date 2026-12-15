@@ -1,67 +1,45 @@
 "use client";
 
-import Script from "next/script";
+import { useEffect } from "react";
+import { getAnalyticsTags } from "@/lib/analytics-config";
 
-const GA_MEASUREMENT_ID = "G-ST3BS5QF22";
-const PLAUSIBLE_DOMAIN = "itreachesguide.com";
-const PLAUSIBLE_SCRIPT = "https://plausible.shipsolo.io/js/script.js";
+declare global {
+  interface Window {
+    clarity?: {
+      q: unknown[][];
+      (...args: unknown[]): void;
+    };
+  }
+}
 
+/**
+ * Loads the site's Clarity tag on production builds only.
+ * Renders nothing; appends the vendor script to document.head.
+ */
 export function Analytics() {
-  return (
-    <>
-      {/* Google Analytics 4 */}
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="ga4-config" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}', {
-            send_page_view: false,
-            cookie_flags: 'SameSite=None;Secure'
-          });
-        `}
-      </Script>
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
 
-      {/* Plausible Analytics */}
-      <Script
-        src={PLAUSIBLE_SCRIPT}
-        data-domain={PLAUSIBLE_DOMAIN}
-        strategy="afterInteractive"
-      />
+    try {
+      const tags = getAnalyticsTags();
+      const clarityId = tags?.clarity;
+      if (!clarityId) return;
 
-      {/* Route change tracking for both tools */}
-      <Script id="analytics-router" strategy="afterInteractive">
-        {`
-          (function() {
-            var isProd = location.hostname === '${PLAUSIBLE_DOMAIN}' || location.hostname === 'www.${PLAUSIBLE_DOMAIN}';
-            if (!isProd) return;
+      // Clarity bootstrap as ordinary code (never script text)
+      window.clarity =
+        window.clarity ||
+        function () {
+          (window.clarity!.q = window.clarity!.q || []).push(arguments);
+        };
 
-            function sendPageView() {
-              var path = location.pathname + location.search;
-              if (window.gtag) {
-                window.gtag('event', 'page_view', { page_path: path });
-              }
-              if (window.plausible) {
-                window.plausible('pageview', { u: location.href });
-              }
-            }
+      const script = document.createElement("script");
+      script.src = `https://www.clarity.ms/tag/${clarityId}`;
+      script.async = true;
+      document.head.appendChild(script);
+    } catch {
+      // analytics must never break the page
+    }
+  }, []);
 
-            sendPageView();
-
-            var pushState = history.pushState;
-            history.pushState = function() {
-              pushState.apply(history, arguments);
-              sendPageView();
-            };
-
-            window.addEventListener('popstate', sendPageView);
-          })();
-        `}
-      </Script>
-    </>
-  );
+  return null;
 }
