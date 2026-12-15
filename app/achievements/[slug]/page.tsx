@@ -112,7 +112,7 @@ export default function AchievementDetailPage({ params }: AchievementPageProps) 
       related={related}
       verification={achievement.verification}
     >
-      <Track event="problem_page_view" props={{ type: "achievement", slug: achievement.slug }} />
+      <Track props={{ type: "achievement", slug: achievement.slug }} />
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
           <p className="mb-2">
