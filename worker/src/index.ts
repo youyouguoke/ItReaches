@@ -6,6 +6,22 @@ export interface Env {
   [key: string]: unknown;
 }
 
+// Minimal local declarations of the Worker runtime types this file relies on.
+// The site's Next build type-checks worker/ without @cloudflare/workers-types,
+// so the ambient globals are not available here; these structural types match
+// exactly what this code uses at runtime.
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  run(): Promise<unknown>;
+}
+interface D1Database {
+  prepare(query: string): D1PreparedStatement;
+  exec?(query: string): Promise<unknown>;
+}
+type ExportedHandler<E> = {
+  fetch: (request: Request, env: E, ctx?: unknown) => Response | Promise<Response>;
+};
+
 const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const LABEL_RE = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
