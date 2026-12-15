@@ -27,10 +27,12 @@ export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
       if (!clarityId) return;
 
       // Clarity bootstrap as ordinary code (never script text)
-      window.clarity =
-        window.clarity ||
-        function () {
-          (window.clarity!.q = window.clarity!.q || []).push(arguments);
+      type ClarityStub = { q: unknown[][]; (...args: unknown[]): void };
+      const w = window as unknown as { clarity?: ClarityStub };
+      w.clarity =
+        w.clarity ||
+        function (this: ClarityStub, ...args: unknown[]): void {
+          (this.q = this.q || []).push(args);
         };
 
       const script = document.createElement("script");
