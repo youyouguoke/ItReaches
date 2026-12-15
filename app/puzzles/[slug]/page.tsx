@@ -118,8 +118,7 @@ export default function PuzzleDetailPage({ params }: PuzzlePageProps) {
       related={related}
       verification={puzzle.verification}
     >
-      <Track event="problem_page_view" props={{ type: "puzzle", slug: puzzle.slug }} />
-      <Track event="answer_reveal" props={{ type: "puzzle", slug: puzzle.slug }} />
+      <Track props={{ type: "puzzle", slug: puzzle.slug, section: "problem_page" }} />
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
           {puzzle.quickAnswer}

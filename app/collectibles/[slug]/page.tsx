@@ -110,7 +110,7 @@ export default function CollectibleDetailPage({ params }: CollectiblePageProps) 
       related={related}
       verification={collectible.verification}
     >
-      <Track event="problem_page_view" props={{ type: "collectible", slug: collectible.slug }} />
+      <Track props={{ type: "collectible", slug: collectible.slug }} />
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
           The {collectible.name} is in{" "}
