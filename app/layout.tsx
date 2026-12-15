@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Analytics } from "@/components/analytics/Analytics";
+import { getAnalyticsTags } from "@/lib/analytics-config";
 
 const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -72,7 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" data-mode="dark">
       <head>
-        <Analytics />
+        <Analytics tags={getAnalyticsTags()} />
       </head>
       <body
         className={`${display.variable} ${body.variable} ${label.variable} font-body text-body-md antialiased bg-background text-foreground`}

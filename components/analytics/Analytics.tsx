@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { getAnalyticsTags } from "@/lib/analytics-config";
+// Type-only import: erased at compile time, so no server code (fs) reaches the browser.
+import type { AnalyticsTags } from "@/lib/analytics-config";
 
 declare global {
   interface Window {
@@ -15,13 +16,13 @@ declare global {
 /**
  * Loads the site's Clarity tag on production builds only.
  * Renders nothing; appends the vendor script to document.head.
+ * The tags come from the server layout as a prop (the settings file is read server-side).
  */
-export function Analytics() {
+export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
 
     try {
-      const tags = getAnalyticsTags();
       const clarityId = tags?.clarity;
       if (!clarityId) return;
 
@@ -39,7 +40,7 @@ export function Analytics() {
     } catch {
       // analytics must never break the page
     }
-  }, []);
+  }, [tags]);
 
   return null;
 }
