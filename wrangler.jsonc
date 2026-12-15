@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "itreaches",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2025-01-01",
+  // The site's own events: POST /api/_site/events. More specific than any broader /api/* route.
+  "routes": [
+    {
+      "pattern": "itreaches.youyouguoke.workers.dev/api/_site/*",
+      "zone_name": "itreaches.youyouguoke.workers.dev"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "itreaches-events",
+      // Placeholder: the deploy agent resolves the real database of this name.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
