@@ -42,9 +42,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "It Reaches Guide",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "It Reaches Guide - Find the exact solution, every claim labeled by evidence level",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "It Reaches Guide - Find the exact solution, every claim labeled by evidence level",
+      },
+    ],
   },
 };
 
