@@ -1,6 +1,4 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 
 export const alt =
   "It Reaches Guide - Find the exact solution, every claim labeled by evidence level";
@@ -11,10 +9,6 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const geist = await readFile(
-    path.join(process.cwd(), "app", "fonts", "GeistVF.woff")
-  );
-
   return new ImageResponse(
     (
       <div
@@ -28,7 +22,7 @@ export default async function OpengraphImage() {
           padding: "80px",
           backgroundColor: "#0B0B0F",
           color: "#F5F5F5",
-          fontFamily: "Geist",
+          fontFamily: "sans-serif",
         }}
       >
         <div
@@ -77,13 +71,6 @@ export default async function OpengraphImage() {
     ),
     {
       ...size,
-      fonts: [
-        {
-          name: "Geist",
-          data: geist,
-          style: "normal",
-        },
-      ],
     }
   );
 }
