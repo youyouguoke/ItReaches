@@ -23,6 +23,8 @@ game:
   price: $14.99
   achievements: 20 Steam Achievements
   heroBackground: /images/hero.webp
+analyticsTags:
+  clarity: ztgon9ra6j
 trust:
   lastReviewed: September 8, 2026
   version: Steam Launch Version
