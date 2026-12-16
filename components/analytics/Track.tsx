@@ -5,6 +5,7 @@ import { useEffect } from "react";
 declare global {
   interface Window {
     plausible?: (event: string, options?: { props?: Record<string, string> }) => void;
+    clarity?: (...args: unknown[]) => void;
     gtag?: (...args: unknown[]) => void;
     __shipsiteEvents?: { name: string; path: string; at: string }[];
   }
@@ -40,6 +41,8 @@ export function sendEvent(name: string, props?: Record<string, string | boolean 
       try {
         if (typeof window.gtag === "function") window.gtag("event", name, props);
         window.plausible?.(name, { props: props as Record<string, string> });
+        window.clarity?.("event", name);
+        window.clarity?.("set", "funnel_step", name);
       } catch {
         /* analytics must never break the page */
       }
