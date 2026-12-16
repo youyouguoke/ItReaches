@@ -151,6 +151,16 @@ export default function PuzzlesPage() {
             </Link>
           ))}
         </div>
+        <p className="mt-6 text-sm text-on-surface-variant leading-relaxed">
+          Need the full route through a chapter, not just one code? See the{" "}
+          <a
+            href="/walkthrough"
+            className="text-primary hover:underline"
+          >
+            reach walkthrough
+          </a>{" "}
+          for chapter-by-chapter progression and objectives.
+        </p>
       </section>
 
       <section id="how-verification-works" className="mb-12">
