@@ -155,6 +155,9 @@ export default function TheOrganismPage() {
             <div className="text-sm text-on-surface-variant">Checklist for 100% completion.</div>
           </a>
         </div>
+        <p className="mt-6 text-sm text-on-surface-variant">
+          For the full chapter-by-chapter route, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>.
+        </p>
       </section>
 
       <SourcesAndDisclaimer
