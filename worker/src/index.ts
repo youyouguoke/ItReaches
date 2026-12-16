@@ -22,6 +22,13 @@ type ExportedHandler<E> = {
   fetch: (request: Request, env: E, ctx?: unknown) => Response | Promise<Response>;
 };
 
+// Production CSP: the site's own scripts plus the analytics script/connect hosts.
+const PRODUCTION_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://static.cloudflareinsights.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.clarity.ms https://static.cloudflareinsights.com",
+].join("; ");
+
 const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const LABEL_RE = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
@@ -76,13 +83,42 @@ function d1Binding(env: Env): D1Database | null {
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json", "access-control-allow-origin": "*" },
+    headers: {
+      "content-type": "application/json",
+      "access-control-allow-origin": "*",
+      "content-security-policy": PRODUCTION_CSP,
+    },
   });
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    // Serve the stored site settings (analyticsTags) to the site.
+    if (/\/api\/(?:_|%5f)site\/settings$/i.test(url.pathname)) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return json(405, { error: "method_not_allowed" });
+      }
+      const settingsDb = d1Binding(env);
+      if (!settingsDb) {
+        return json(500, { error: "no_d1_binding" });
+      }
+      try {
+        const row = (await settingsDb
+          .prepare("SELECT value FROM site_settings WHERE key = ?")
+          .bind("analyticsTags")
+          .run()) as { results?: Array<{ value: string }> };
+        const raw = row?.results?.[0]?.value;
+        if (!raw) {
+          return json(2004, { analyticsTags: null });
+        }
+        return json(200, { analyticsTags: JSON.parse(raw) });
+      } catch {
+        return json(500, { error: "settings_read_failed" });
+      }
+    }
+
     // Accept both /api/_site/events and the %5Fsite-encoded path.
     if (!/\/api\/(?:_|%5f)site\/events$/i.test(url.pathname)) {
       return json(404, { error: "not_found" });
