@@ -156,6 +156,9 @@ export default function TheSewerPage() {
             <div className="text-sm text-on-surface-variant">All five family collectibles and which chapter each is in.</div>
           </a>
         </div>
+        <p className="mt-6 text-sm text-on-surface-variant">
+          For the full chapter-by-chapter route, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>.
+        </p>
       </section>
 
       <SourcesAndDisclaimer
