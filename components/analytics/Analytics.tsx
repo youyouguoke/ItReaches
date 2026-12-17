@@ -57,8 +57,8 @@ export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
         if (ga4) {
           // GA4 bootstrap as ordinary code
           w.dataLayer = w.dataLayer || [];
-          w.gtag = function () {
-            w.dataLayer?.push(arguments);
+          w.gtag = function (...args: unknown[]) {
+            w.dataLayer?.push(args);
           };
           w.gtag("js", new Date());
           w.gtag("config", ga4);
@@ -72,9 +72,9 @@ export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
         if (clarity) {
           // Clarity bootstrap as ordinary code
           if (!w.clarity) {
-            w.clarity = function () {
+            w.clarity = function (...args: unknown[]) {
               if (w.clarity) {
-                (w.clarity.q = w.clarity.q || []).push(arguments);
+                (w.clarity.q = w.clarity.q || []).push(args);
               }
             };
           }
