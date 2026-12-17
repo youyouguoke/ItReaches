@@ -52,10 +52,14 @@ const breadcrumb = [
 
 const toc = [
   { id: "quick-answer", title: "Quick Answer", level: 2 },
+  { id: "jump-to-chapter", title: "Which Chapter Are You In?", level: 2 },
   { id: "before-you-start", title: "Before You Start", level: 2 },
   { id: "chapter-overview", title: "Chapter Overview", level: 2 },
   ...chapters.map((c) => ({ id: `chapter-${c.order}`, title: c.name, level: 2 })),
+  { id: "easy-to-miss", title: "Easy-to-Miss Achievements and Collectibles", level: 2 },
+  { id: "stuck-next-step", title: "Stuck? Your Next Step", level: 2 },
   { id: "completion-checklist", title: "Completion Checklist", level: 2 },
+  { id: "evidence", title: "Evidence Levels and Version Note", level: 2 },
   { id: "faq", title: "FAQ", level: 2 },
 ];
 
@@ -161,11 +165,32 @@ export default function WalkthroughPage() {
           <p>
             DanQ8000&apos;s full-game footage shows chapter-select markers for exactly these five
             chapters, and the Neoseeker written guide independently matches the same structure.
-            It is not officially confirmed by Emberflight Games. This page gives objectives,
+            It is not officially confirmed by Emberflight Games. It is not officially confirmed by Emberflight Games. This page is the full reach game walkthrough: it gives objectives,
             missables, and next steps per chapter, and links to dedicated puzzle, achievement,
-            and collectible pages.
+            and collectible pages. Use the chapter list below to jump straight to the reach
+            chapter you are playing.
           </p>
         </QuickAnswer>
+      </section>
+
+      <section id="jump-to-chapter" className="mb-12 scroll-mt-24">
+        <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
+          Which Chapter Are You In? Jump to a Chapter
+        </h2>
+        <p className="text-on-surface-variant leading-relaxed mb-4">
+          Each reach chapter has its own page with objectives, puzzle links, danger areas, and
+          tips. Pick the one you are in:
+        </p>
+        <ol className="space-y-3 text-on-surface-variant leading-relaxed list-decimal list-inside">
+          {chapters.map((c) => (
+            <li key={c.slug}>
+              <a href={`/walkthrough/${c.slug}`} className="text-primary hover:underline">
+                {c.name}
+              </a>{" "}
+              — {c.playtime}, {c.difficulty} difficulty.
+            </li>
+          ))}
+        </ol>
       </section>
 
       <BeforeYouStart
@@ -261,6 +286,44 @@ export default function WalkthroughPage() {
         />
       ))}
 
+      <section id="easy-to-miss" className="mb-12 scroll-mt-24">
+        <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
+          Easy-to-Miss Achievements and Collectibles
+        </h2>
+        <p className="text-on-surface-variant leading-relaxed mb-4">
+          The five family collectibles (Toy Police Car, dog photograph, Toy Carousel,
+          son&apos;s drawing, Worn Football) are all missable, and so are the achievements tied to
+          them. Handshot, Touchy Subject, Sharp Senses, What is he made of?!, Early Grave, Rest in
+          Pieces, and Fully Upgraded are also easy to miss. Details on the{" "}
+          <a href="/achievements" className="text-primary hover:underline">
+            achievements page
+          </a>{" "}
+          and the{" "}
+          <a href="/collectibles" className="text-primary hover:underline">
+            collectibles page
+          </a>
+          ; each item also has its own page under /collectibles.
+        </p>
+      </section>
+
+      <section id="stuck-next-step" className="mb-12 scroll-mt-24">
+        <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
+          Stuck? Your Next Step: the Puzzle and Achievement Pages
+        </h2>
+        <p className="text-on-surface-variant leading-relaxed mb-4">
+          If a specific puzzle is blocking you, the{" "}
+          <a href="/puzzles" className="text-primary hover:underline">
+            puzzles hub
+          </a>{" "}
+          has one page per puzzle with the verified solution. If an achievement did not pop,
+          check its condition and missable warning on the{" "}
+          <a href="/achievements" className="text-primary hover:underline">
+            achievements page
+          </a>{" "}
+          before the next chapter transition.
+        </p>
+      </section>
+
       <section id="completion-checklist" className="mb-12 scroll-mt-24">
         <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
           Completion Checklist
@@ -303,6 +366,26 @@ export default function WalkthroughPage() {
         </a>
         .
       </Notice>
+
+      <section id="evidence" className="mb-12 scroll-mt-24">
+        <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
+          Evidence Levels and Version Note
+        </h2>
+        <p className="text-on-surface-variant leading-relaxed mb-4">
+          Every claim on this site carries an evidence level. Verified means official
+          sources (the Steam store page, Steam achievement data, developer patch notes).
+          Community reported means two independent community walkthroughs (DanQ8000&apos;s
+          full-game footage and the Neoseeker written guide) agree, with nothing official.
+          Unverified means a single source, inference, or unknown — and those claims are
+          labeled, never guessed. The chapter structure on this page is community reported:
+          no official chapter list exists.
+        </p>
+        <p className="text-on-surface-variant leading-relaxed">
+          This reach walkthrough reflects the Steam Launch Version of It Reaches and was
+          last reviewed on 2026-09-08. Puzzle solutions and collectible locations are added
+          to their own pages only after verification against footage.
+        </p>
+      </section>
 
       <SourcesAndDisclaimer
         lastReviewed="2026-09-08"
