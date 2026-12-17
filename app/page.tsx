@@ -2,9 +2,11 @@ import { HomeTemplate } from "@/components/templates/HomeTemplate";
 import { getSiteConfig, getDocCategories, getLatestUpdates, getHomeFAQ } from "@/lib/content";
 
 export const metadata = {
-  title: "It Reaches Guide - Stuck? Find the Exact Solution",
+  title: {
+    absolute: "It Reaches Walkthrough, Puzzle Codes & Achievements Guide",
+  },
   description:
-    "Stuck in It Reaches? Find the exact puzzle solution, achievement unlock condition, or collectible location. One page per problem, every claim labeled by evidence level.",
+    "Stuck in It Reaches? Chapter-by-chapter walkthrough, exact puzzle codes, all 20 achievements and collectible locations, every answer labeled by evidence level.",
   alternates: {
     canonical: "https://itreachesguide.com/",
   },
