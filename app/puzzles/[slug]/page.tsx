@@ -258,6 +258,15 @@ export default function PuzzleDetailPage({ params }: PuzzlePageProps) {
             — objectives, danger areas, and the puzzles around this one.
           </p>
         )}
+        {(puzzle.slug === "cage-lock-code" || puzzle.slug === "electrical-room-key") && (
+          <p className="mt-6 text-sm text-on-surface-variant leading-relaxed">
+            For the full route through this part of the game, see{" "}
+            <Link href="/walkthrough/the-basement" className="text-primary hover:underline">
+              the basement chapter
+            </Link>{" "}
+            — objectives, danger areas, and the puzzles around this one.
+          </p>
+        )}
       </section>
     </ArticleTemplate>
   );
