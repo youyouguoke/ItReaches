@@ -249,6 +249,15 @@ export default function PuzzleDetailPage({ params }: PuzzlePageProps) {
             </div>
           </Link>
         </div>
+        {(puzzle.slug === "sewer-door-code" || puzzle.slug === "half-pipe-puzzle") && (
+          <p className="mt-6 text-sm text-on-surface-variant leading-relaxed">
+            For the full route through this part of the game, see{" "}
+            <Link href="/walkthrough/the-sewer" className="text-primary hover:underline">
+              the sewer chapter
+            </Link>{" "}
+            — objectives, danger areas, and the puzzles around this one.
+          </p>
+        )}
       </section>
     </ArticleTemplate>
   );
