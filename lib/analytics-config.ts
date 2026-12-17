@@ -8,8 +8,8 @@ export interface AnalyticsTags {
   plausible?: { domain?: string; src?: string };
 }
 
-interface SiteSettings {
-  analyticsTags?: Partial<AnalyticsTags>;
+export interface SiteSettings {
+  analyticsTags?: AnalyticsTags | null;
 }
 
 /**

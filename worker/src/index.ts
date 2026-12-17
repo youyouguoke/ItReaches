@@ -25,8 +25,9 @@ type ExportedHandler<E> = {
 // Production CSP: the site's own scripts plus the analytics script/connect hosts.
 const PRODUCTION_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://static.cloudflareinsights.com",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.clarity.ms https://static.cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://plausible.shipsolo.io https://static.cloudflareinsights.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms https://plausible.shipsolo.io https://cloudflareinsights.com",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms https://plausible.shipsolo.io https://cloudflareinsights.com",
 ].join("; ");
 
 const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
@@ -111,7 +112,7 @@ export default {
           .run()) as { results?: Array<{ value: string }> };
         const raw = row?.results?.[0]?.value;
         if (!raw) {
-          return json(2004, { analyticsTags: null });
+          return json(200, { analyticsTags: null });
         }
         return json(200, { analyticsTags: JSON.parse(raw) });
       } catch {
