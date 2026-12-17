@@ -11,9 +11,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "It Reaches Achievements - All 20 Steam Achievements",
+  title: {
+    absolute: "It Reaches Achievements: All 20 With Unlock Conditions",
+  },
   description:
-    "All 20 It Reaches Steam achievements: official names, descriptions, global unlock rates, missable warnings, and a detail page per achievement.",
+    "All 20 It Reaches achievements with official unlock conditions, missable warnings and a detail page for each. Check which you can still unlock.",
   alternates: {
     canonical: "https://itreachesguide.com/achievements",
   },
