@@ -341,13 +341,16 @@ export default function TheSewerPage() {
             <div className="text-sm text-on-surface-variant">William Blake&apos;s Hideout, the Toy Police Car, and the Science and History continuation.</div>
           </a>
         </div>
-        <p className="mt-6 text-sm text-on-surface-variant">\          Continue the story on the{" "}
+        <p className="mt-6 text-sm text-on-surface-variant">
+          Continue the story on the{" "}
           <a href="/walkthrough/the-sewer-hideout" className="text-primary hover:underline">
             Sewer Hideout walkthrough
-          </a>\          , or return to the{" "}
+          </a>
+          , or return to the{" "}
           <a href="/walkthrough" className="text-primary hover:underline">
             full It Reaches walkthrough
-          </a>\          , or the{" "}
+          </a>
+          , or the{" "}
           <a href="/walkthrough/the-organism" className="text-primary hover:underline">
             the organism chapter walkthrough
           </a>
