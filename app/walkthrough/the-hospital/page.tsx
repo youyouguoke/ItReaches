@@ -152,7 +152,8 @@ export default function TheHospitalPage() {
           </a>
         </div>
         <p className="mt-6 text-sm text-on-surface-variant">
-          For the full chapter-by-chapter route, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>.
+          For the full chapter-by-chapter route, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>. The final chapter is covered in the{" "}
+          <a href="/walkthrough/the-organism" className="text-primary hover:underline">the organism chapter walkthrough</a>.
         </p>
       </section>
 

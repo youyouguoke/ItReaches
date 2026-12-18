@@ -191,6 +191,13 @@ export default function WalkthroughPage() {
             </li>
           ))}
         </ol>
+        <p className="text-on-surface-variant leading-relaxed mt-4">
+          If you are on the last chapter, the dedicated{" "}
+          <a href="/walkthrough/the-organism" className="text-primary hover:underline">
+            the organism chapter walkthrough
+          </a>{" "}
+          covers the conclusion, final encounter, and last collectible checks.
+        </p>
       </section>
 
       <BeforeYouStart
