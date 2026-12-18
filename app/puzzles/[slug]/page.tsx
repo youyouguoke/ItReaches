@@ -26,9 +26,17 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PuzzlePageProps): Metadata {
   const puzzle = getPuzzle(params.slug);
   if (!puzzle) return {};
+  const seoOverrides: Record<string, { title: string; description: string }> = {
+    "sewer-door-code": {
+      title: "It Reaches Sewer Door Code: 5861 (Both Halves + Locations)",
+      description:
+        "The full code is 5861. Where both halves hide: 58** behind the maintenance-area shelf, **61 by the second red cyst. What the code room unlocks.",
+    },
+  };
+  const override = seoOverrides[puzzle.slug];
   return {
-    title: `It Reaches ${puzzle.name} - Solution & Location`,
-    description: puzzle.quickAnswer,
+    title: override?.title ?? `It Reaches ${puzzle.name} - Solution & Location`,
+    description: override?.description ?? puzzle.quickAnswer,
     alternates: {
       canonical: `https://itreachesguide.com/puzzles/${puzzle.slug}`,
     },
