@@ -108,11 +108,6 @@ export function ArticleHeader({
         {verification && <VerificationBadge status={verification} />}
       </div>
 
-      {lastReviewed && (
-        <div className="mt-4 text-xs text-on-surface-variant">
-          Last reviewed: {lastReviewed}
-        </div>
-      )}
     </header>
   );
 }
