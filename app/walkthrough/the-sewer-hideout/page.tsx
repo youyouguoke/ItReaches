@@ -158,7 +158,11 @@ export default function TheSewerHideoutPage() {
           </a>
         </div>
         <p className="mt-6 text-sm text-on-surface-variant">
-          For the full chapter-by-chapter route, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>.
+          For the full chapter-by-chapter route, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>, and the{" "}
+          <a href="/walkthrough/the-organism" className="text-primary hover:underline">
+            the organism walkthrough
+          </a>{" "}
+          for the final chapter.
         </p>
       </section>
 

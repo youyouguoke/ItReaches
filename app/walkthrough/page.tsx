@@ -196,7 +196,12 @@ export default function WalkthroughPage() {
           <a href="/walkthrough/the-organism" className="text-primary hover:underline">
             the organism chapter walkthrough
           </a>{" "}
-          covers the conclusion, final encounter, and last collectible checks.
+          covers the conclusion, final encounter, and last collectible checks. For a focused
+          route through the finale, follow the{" "}
+          <a href="/walkthrough/the-organism" className="text-primary hover:underline">
+            the organism walkthrough
+          </a>
+          .
         </p>
       </section>
 
