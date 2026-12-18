@@ -18,7 +18,6 @@ export function ArticleHeader({
   description,
   publishedDate,
   updatedDate,
-  lastReviewed,
   readingTime,
   difficulty,
   author = "It Reaches Guide Team",
