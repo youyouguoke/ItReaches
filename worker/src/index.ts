@@ -121,7 +121,15 @@ export default {
     }
 
     // Accept both /api/_site/events and the %5Fsite-encoded path.
+    // Everything else is the static site: fall through to the assets binding
+    // (dist/) so the root page and all content routes are served.
     if (!/\/api\/(?:_|%5f)site\/events$/i.test(url.pathname)) {
+      const assets = (env as Record<string, unknown>).assets as
+        | { fetch: (request: Request) => Promise<Response> }
+        | undefined;
+      if (assets && typeof assets.fetch === "function") {
+        return assets.fetch(request);
+      }
       return json(404, { error: "not_found" });
     }
     if (request.method === "OPTIONS") {
