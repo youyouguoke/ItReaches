@@ -6,10 +6,16 @@
   // The site's own events: POST /api/_site/events. More specific than any broader /api/* route.
   "routes": [
     {
-      "pattern": "itreaches.youyouguoke.workers.dev/api/_site/*",
+      "pattern": "itreaches.youyouguoke.workers.dev/*",
       "zone_name": "itreaches.youyouguoke.workers.dev"
     }
   ],
+  // Serve the static site (Next export in dist/) via the assets binding.
+  // The Worker handles /api/_site/* and falls through to assets for all other paths.
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS"
+  },
   "d1_databases": [
     {
       "binding": "DB",

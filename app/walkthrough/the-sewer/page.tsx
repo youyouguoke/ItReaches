@@ -140,8 +140,9 @@ export default function TheSewerPage() {
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
           This page is the full It Reaches the sewer walkthrough for Chapter 3. The keycode
-          door opens with <strong>5861</strong>, and the half-pipe alignment is solved by
-          pulling both railing switches then pressing the buttons in the order 1, 4, 1, 3.
+          door opens with the <strong>sewer door code 5861</strong>, and the half pipe
+          puzzle solution is to pull both railing switches then press the buttons in the
+          order <strong>1,4,1,3</strong>.
           Grab both missable collectibles before leaving — chapter transitions are points
           of no return. Full sewer puzzle solutions are linked from each puzzle below.
         </QuickAnswer>
@@ -244,7 +245,7 @@ export default function TheSewerPage() {
               press the four buttons in the order <strong>1, 4, 1, 3</strong> so the
               exploding balls roll freely to the fingers in the water area. Step-by-step
               on the{" "}
-              <a href="/puzzles/half-pipe-puzzle" className="text-primary hover:underline">
+              <a href="/puzzles/half-pipe" className="text-primary hover:underline">
                 half-pipe puzzle page
               </a>
               .
@@ -266,20 +267,22 @@ export default function TheSewerPage() {
         </p>
 
         <h3 id="chapter-section-collectibles" className="font-headline-sm text-foreground mb-3">
-          Collectibles
+          Sewer Collectibles
         </h3>
         <ul className="list-disc list-inside space-y-2 mb-6 text-on-surface-variant leading-relaxed">
           <li>
-            <strong>Son&apos;s Family Drawing</strong> — inside the 5861 code-door room,
-            reach into the fleshy wall. Unlocks{" "}
+            <strong>Son&apos;s Family Drawing</strong> — inside the 5861 code-door room
+            (pick it up the moment you enter, before exploring further), reach into the
+            fleshy wall. Unlocks{" "}
             <a href="/achievements/in-good-hands" className="text-primary hover:underline">
               In good hands.
             </a>{" "}
             (missable).
           </li>
           <li>
-            <strong>Worn Football</strong> — in the half-pipe area, drop into the water,
-            open the back-wall door, pull the switch, then reach inside the wall. Unlocks{" "}
+            <strong>Worn Football</strong> — in the half-pipe area (grab it while solving
+            the alignment, before you open the gate onward), drop into the water, open the
+            back-wall door, pull the switch, then reach inside the wall. Unlocks{" "}
             <a href="/achievements/a-great-team" className="text-primary hover:underline">
               A great team!
             </a>{" "}
@@ -303,7 +306,8 @@ export default function TheSewerPage() {
         </h3>
         <ul className="list-disc list-inside space-y-2 mb-6 text-on-surface-variant leading-relaxed">
           <li>Explore every side passage before moving on — both collectibles here are missable.</li>
-          <li>Save before the code door, before the half-pipe panel, and before entering The Sewer Hideout.</li>
+          <li>Save manually before the code door, before the half-pipe panel, and before entering The Sewer Hideout — checkpoints do not preserve missable pickups.</li>
+          <li>Big hands use camera blind spots near corners and low ceilings in flooded rooms; peek with short camera turns instead of running past.</li>
           <li>Use sound cues to detect big hands in flooded sections; stones lure hands away from landing spots.</li>
           <li>Want the Touchy Subject achievement? Let a big hand in the tunnels kill you once — it restarts at the checkpoint.</li>
         </ul>
@@ -337,13 +341,20 @@ export default function TheSewerPage() {
             <div className="text-sm text-on-surface-variant">William Blake&apos;s Hideout, the Toy Police Car, and the Science and History continuation.</div>
           </a>
         </div>
-        <p className="mt-6 text-sm text-on-surface-variant">\          Continue the story on the{" "}
+        <p className="mt-6 text-sm text-on-surface-variant">
+          Continue the story on the{" "}
           <a href="/walkthrough/the-sewer-hideout" className="text-primary hover:underline">
             Sewer Hideout walkthrough
-          </a>\          , or return to the{" "}
+          </a>
+          , or return to the{" "}
           <a href="/walkthrough" className="text-primary hover:underline">
             full It Reaches walkthrough
-          </a>\          .
+          </a>
+          , or the{" "}
+          <a href="/walkthrough/the-organism" className="text-primary hover:underline">
+            the organism chapter walkthrough
+          </a>
+          .
         </p>
       </section>
 

@@ -6,13 +6,19 @@ import {
 interface VerificationBarProps {
   status: VerificationStatus;
   note?: string;
+  lastReviewed?: string;
 }
 
-export function VerificationBar({ status, note }: VerificationBarProps) {
+export function VerificationBar({ status, note, lastReviewed }: VerificationBarProps) {
   return (
     <div className="mb-8 p-4 bg-surface-container-low border border-white/5">
       <div className="flex flex-wrap items-center gap-3">
         <VerificationBadge status={status} />
+        {lastReviewed && (
+          <span className="text-sm text-on-surface-variant">
+            Last reviewed: {lastReviewed}
+          </span>
+        )}
         {note && (
           <span className="text-sm text-on-surface-variant">{note}</span>
         )}
