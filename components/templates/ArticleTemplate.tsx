@@ -1,6 +1,6 @@
 import { Breadcrumb, BreadcrumbItem } from "@/components/layout/Breadcrumb";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
-import { TrustBlock } from "@/components/article/TrustBlock";
+import { VerificationBar } from "@/components/article/VerificationBar";
 import { TOC, TOCItem } from "@/components/article/TOC";
 import { FAQ, FAQItem } from "@/components/article/FAQ";
 import { RelatedGuide, Guide } from "@/components/article/RelatedGuide";
@@ -70,10 +70,6 @@ export function ArticleTemplate({
                 verification={verification}
                 status={article.status}
               />
-              <TrustBlock
-                lastReviewed={article.lastReviewed || article.updatedDate || article.publishedDate}
-                verification={verification}
-              />
             </Container>
           </div>
         </div>
@@ -99,12 +95,15 @@ export function ArticleTemplate({
                     verification={verification}
                     status={article.status}
                   />
-                  <TrustBlock
-                    lastReviewed={article.lastReviewed || article.updatedDate || article.publishedDate}
-                    verification={verification}
-                  />
                 </>
               )}
+
+              <VerificationBar
+                status={verification}
+                lastReviewed={
+                  article.lastReviewed || article.updatedDate || article.publishedDate
+                }
+              />
 
               {children}
             </article>
