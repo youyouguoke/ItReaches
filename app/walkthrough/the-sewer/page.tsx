@@ -352,7 +352,7 @@ export default function TheSewerPage() {
           </a>
           , or the{" "}
           <a href="/walkthrough/the-organism" className="text-primary hover:underline">
-            the organism chapter walkthrough
+            the organism walkthrough
           </a>
           .
         </p>
