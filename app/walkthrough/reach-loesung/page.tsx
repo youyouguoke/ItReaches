@@ -299,7 +299,7 @@ export default function ReachLoesungPage() {
     >
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
-          Diese Seite ist die deutsche It Reaches Lösung (\"reach lösung\") auf einen Blick:
+          Diese Seite ist die deutsche It Reaches Lösung (&quot;reach lösung&quot;) auf einen Blick:
           Alle fünf Kapitel mit Quick Answer, alle bestätigten Rätsel-Codes (Kanaltür{" "}
           <strong>5861</strong>, Maschinenraum <strong>3752</strong>, Käfig{" "}
           <strong>O=2, Quadrat=5, Dreieck=8</strong>), die Ventil- und Halbrohr-Lösungen sowie

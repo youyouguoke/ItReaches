@@ -152,7 +152,8 @@ export function HomeTemplate({
               <VerificationBadge status="community" />
             </span>
           </p>
-          <p className="text-on-surface-variant leading-relaxed mb-8">\            Deutsche Komplettlösung: {" "}
+          <p className="text-on-surface-variant leading-relaxed mb-8">
+            Deutsche Komplettlösung:{" "}
             <Link href="/walkthrough/reach-loesung" className="text-primary hover:underline">
               Reach Lösung (deutscher Leitfaden)
             </Link>
