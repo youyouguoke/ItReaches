@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/achievements",
     "/collectibles",
     "/walkthrough",
+    "/walkthrough/reach-loesung",
     "/endings",
     "/faq",
     "/guides",
