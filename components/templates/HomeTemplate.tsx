@@ -152,6 +152,11 @@ export function HomeTemplate({
               <VerificationBadge status="community" />
             </span>
           </p>
+          <p className="text-on-surface-variant leading-relaxed mb-8">\            Deutsche Komplettlösung: {" "}
+            <Link href="/walkthrough/reach-loesung" className="text-primary hover:underline">
+              Reach Lösung (deutscher Leitfaden)
+            </Link>
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {chapters.map((chapter) => (
               <Link
