@@ -236,9 +236,9 @@ export default function TheSewerPage() {
               maintenance area, the second half (**61) is on the wall near the second red
               cyst. Full clue chain on the{" "}
               <a href="/puzzles/sewer-door-code" className="text-primary hover:underline">
-                sewer door code puzzle page
-              </a>
-              .
+                sewer door code
+              </a>{" "}
+              page.
             </li>
             <li>
               <strong>Half-Pipe Alignment</strong> — pull both railing switches, then
