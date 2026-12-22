@@ -31,11 +31,11 @@ const article: Article = {
     "A chapter-by-chapter walkthrough of It Reaches with objectives, missables, puzzle links, and achievement checkpoints. Chapter structure confirmed by two independent community walkthroughs.",
   href: "/walkthrough",
   publishedDate: "2026-05-20",
-  updatedDate: "2026-09-08",
+  updatedDate: "2026-12-22",
   author: "It Reaches Guide Team",
   readingTime: "12 min",
   difficulty: "Medium",
-  lastReviewed: "2026-09-08",
+  lastReviewed: "2026-12-22",
   status: "complete",
   sources: [
     "Steam store page for It Reaches (App ID 4119360)",
@@ -60,6 +60,7 @@ const toc = [
   { id: "play-on", title: "Jump to Your Chapter and Codes", level: 2 },
   { id: "quick-answer", title: "Quick Answer", level: 2 },
   { id: "jump-to-chapter", title: "Which Chapter Are You In?", level: 2 },
+  { id: "chapter-quick-answers", title: "Chapter Quick Answers", level: 2 },
   { id: "before-you-start", title: "Before You Start", level: 2 },
   { id: "chapter-overview", title: "Chapter Overview", level: 2 },
   ...chapters.map((c) => ({ id: `chapter-${c.order}`, title: c.name, level: 2 })),
@@ -417,7 +418,7 @@ export default function WalkthroughPage() {
           <p>
             DanQ8000&apos;s full-game footage shows chapter-select markers for exactly these five
             chapters, and the Neoseeker written guide independently matches the same structure.
-            It is not officially confirmed by Emberflight Games. It is not officially confirmed by Emberflight Games. This page is the full reach game walkthrough: it gives objectives,
+            It is not officially confirmed by Emberflight Games. This page is the full reach game walkthrough: it gives objectives,
             missables, and next steps per chapter, and links to dedicated puzzle, achievement,
             and collectible pages. Use the chapter list below to jump straight to the reach
             chapter you are playing.
@@ -448,13 +449,69 @@ export default function WalkthroughPage() {
           <a href="/walkthrough/the-organism" className="text-primary hover:underline">
             the organism chapter walkthrough
           </a>{" "}
-          covers the conclusion, final encounter, and last collectible checks. For a focused
-          route through the finale, follow the{" "}
-          <a href="/walkthrough/the-organism" className="text-primary hover:underline">
-            the organism walkthrough
-          </a>
-          .
+          covers the conclusion, final encounter, and last collectible checks. To confirm
+          nothing missable was left behind, check the{" "}
+          <a href="/collectibles" className="text-primary hover:underline">
+            collectibles page
+          </a>{" "}
+          before the final transition.
         </p>
+      </section>
+
+      <section id="chapter-quick-answers" className="mb-12 scroll-mt-24">
+        <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
+          Chapter Quick Answers: One Sentence per Chapter
+        </h2>
+        <p className="text-on-surface-variant leading-relaxed mb-6">
+          The direct answer for each of the five chapters, in play order. The link in each answer opens the full chapter page with objectives, danger areas, and missables.
+        </p>
+        <div className="space-y-6">
+          <QuickAnswer title="The Hospital — Quick Answer" as="h3">
+            <p>
+              The Hospital is the opening chapter: enter the building for Trespassing, learn the body camera, flashlight, and vault on the first floor, clear the second-floor leg-stuck QTE, and leave — there is no confirmed code and no family collectible here.{" "}
+              <a href="/walkthrough/the-hospital" className="text-primary hover:underline">
+                Full Hospital route
+              </a>
+              .
+            </p>
+          </QuickAnswer>
+          <QuickAnswer title="The Basement — Quick Answer" as="h3">
+            <p>
+              The Basement is the prison chapter: escape the cells for Escape Artist, recover the pistol for Happy Reunion, hide in the locker when the Mutant comes for the Electrical Room key, and counter minion grabs with the knife before taking the exit to The Sewer.{" "}
+              <a href="/walkthrough/the-basement" className="text-primary hover:underline">
+                Full Basement route
+              </a>
+              .
+            </p>
+          </QuickAnswer>
+          <QuickAnswer title="The Sewer — Quick Answer" as="h3">
+            <p>
+              The Sewer&apos;s keycode door opens with 5861 and the half-pipe alignment is solved with the button order 1, 4, 1, 3 — collect Son&apos;s Family Drawing and the Worn Football before the transition, because both are missable.{" "}
+              <a href="/walkthrough/the-sewer" className="text-primary hover:underline">
+                Full Sewer route
+              </a>
+              .
+            </p>
+          </QuickAnswer>
+          <QuickAnswer title="The Sewer Hideout — Quick Answer" as="h3">
+            <p>
+              The Sewer Hideout is the missable-cleanup chapter: work the valve sets and Venus Hand Traps, collect the three remaining family items including the Toy Police Car, and survive William Blake&apos;s unlimited-stamina chase to reach The Organism.{" "}
+              <a href="/walkthrough/the-sewer-hideout" className="text-primary hover:underline">
+                Full Sewer Hideout route
+              </a>
+              .
+            </p>
+          </QuickAnswer>
+          <QuickAnswer title="The Organism — Quick Answer" as="h3">
+            <p>
+              The Organism is the final chapter: shoot the red blisters to open the finger gates, win the explosives fight, and reach the ending — earlier missables are already gone if you passed those chapter transitions.{" "}
+              <a href="/walkthrough/the-organism" className="text-primary hover:underline">
+                Full Organism route
+              </a>
+              .
+            </p>
+          </QuickAnswer>
+        </div>
       </section>
 
       <BeforeYouStart
@@ -646,13 +703,13 @@ export default function WalkthroughPage() {
         </p>
         <p className="text-on-surface-variant leading-relaxed">
           This reach walkthrough reflects the Steam Launch Version of It Reaches and was
-          last reviewed on 2026-09-08. Puzzle solutions and collectible locations are added
+          last reviewed on 2026-12-22. Puzzle solutions and collectible locations are added
           to their own pages only after verification against footage.
         </p>
       </section>
 
       <SourcesAndDisclaimer
-        lastReviewed="2026-09-08"
+        lastReviewed="2026-12-22"
         sources={article.sources ?? []}
       />
     </ArticleTemplate>
