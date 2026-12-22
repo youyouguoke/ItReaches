@@ -6,18 +6,18 @@ import { Article } from "@/types/article";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "It Reaches Lösung - Deutsche Komplettlösung (Alle Kapitel, Codes, Sammelobjekte)",
+  title: "It Reaches Lösung – reach lösung: Deutsche Komplettlösung (Alle Kapitel, Codes, Sammelobjekte)",
   description:
-    "Deutsche It Reaches Lösung: Quick Answers pro Kapitel, alle Rätsel-Codes (Kanaltür 5861, Maschinenraum 3752), Erfolge und Sammelobjekte auf einen Blick.",
+    "Die reach lösung auf Deutsch: Quick Answers pro Kapitel, alle Rätsel-Codes (Kanaltür 5861, Maschinenraum 3752), Erfolge und Sammelobjekte auf einen Blick.",
   alternates: {
     canonical: "https://itreachesguide.com/walkthrough/reach-loesung",
   },
 };
 
 const article: Article = {
-  title: "It Reaches Lösung - Deutsche Komplettlösung",
+  title: "It Reaches Lösung – reach lösung: Deutsche Komplettlösung",
   description:
-    "Die deutsche It Reaches Lösung: Quick Answers für alle fünf Kapitel, alle bestätigten Rätsel-Codes, missbare Erfolge und Sammelobjekte — auf einer Seite.",
+    "Die reach lösung auf Deutsch: Quick Answers für alle fünf Kapitel, alle bestätigten Rätsel-Codes, missbare Erfolge und Sammelobjekte — auf einer Seite.",
   href: "https://itreachesguide.com/walkthrough/reach-loesung",
   publishedDate: "2026-09-10",
   updatedDate: "2026-09-10",
@@ -299,11 +299,12 @@ export default function ReachLoesungPage() {
     >
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
-          Diese Seite ist die deutsche It Reaches Lösung (&quot;reach lösung&quot;) auf einen Blick:
-          Alle fünf Kapitel mit Quick Answer, alle bestätigten Rätsel-Codes (Kanaltür{" "}
-          <strong>5861</strong>, Maschinenraum <strong>3752</strong>, Käfig{" "}
-          <strong>O=2, Quadrat=5, Dreieck=8</strong>), die Ventil- und Halbrohr-Lösungen sowie
-          die Erfolge- und Sammelobjekte-Übersicht. Kapitelwechsel sind Punkte ohne Rückkehr —
+          Die reach lösung für It Reaches in Kurzform: Die Kanaltür in The Sewer öffnet{" "}
+          <strong>5861</strong>, der Maschinenraum in The Sewer Hideout <strong>3752</strong>,{" "}
+          das Käfig-Schloss in The Basement <strong>O=2, Quadrat=5, Dreieck=8</strong>, und das{" "}
+          Halbrohr-Puzzle löst du mit beiden Schaltern, dann den Knöpfen <strong>1, 4, 1, 3</strong>.{" "}
+          Alle fünf Kapitel (The Hospital bis The Organism) haben unten einen eigenen Quick Answer,
+          dazu die Erfolge- und Sammelobjekte-Übersicht. Kapitelwechsel sind Punkte ohne Rückkehr —
           Sammelobjekte immer vorher einsammeln.
         </QuickAnswer>
       </section>
