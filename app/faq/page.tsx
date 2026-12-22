@@ -9,7 +9,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "It Reaches FAQ",
   description:
-    "Short answers to the questions players actually search: how many chapters, how many achievements, what is missable, how saves work.",
+    "Direct answers on length, chapters, and Steam, plus puzzle codes, achievement unlocks, missables, and endings, each linked to the matching guide.",
   alternates: {
     canonical: "https://itreachesguide.com/faq",
   },
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
 const article: Article = {
   title: "It Reaches FAQ",
   description:
-    "Frequently asked questions about It Reaches, answered only from verified or community-reported sources. Unknown means unknown — we do not guess.",
+    "Direct answers about It Reaches: length, chapters, and platform once; puzzle codes, achievement unlocks, missables, and endings linked to the matching pages. Unknown means unknown.",
   href: "https://itreachesguide.com/faq",
   publishedDate: "2026-07-30",
-  updatedDate: "2026-09-08",
+  updatedDate: "2026-12-21",
   author: "It Reaches Guide Team",
   readingTime: "4 min",
   difficulty: "Easy",
-  lastReviewed: "2026-09-08",
+  lastReviewed: "2026-12-21",
   sources: [
     "Steam store page for It Reaches (App ID 4119360)",
     "DanQ8000 full gameplay walkthrough (community footage)",
@@ -40,9 +40,10 @@ const breadcrumb = [
 
 const toc = [
   { id: "quick-answer", title: "Quick Answer", level: 1 },
-  { id: "game", title: "The Game", level: 2 },
-  { id: "progression", title: "Chapters & Progression", level: 2 },
-  { id: "completion", title: "Achievements & Collectibles", level: 2 },
+  { id: "basics", title: "Game basics", level: 2 },
+  { id: "puzzles", title: "Puzzles and codes", level: 2 },
+  { id: "achievements", title: "Achievements", level: 2 },
+  { id: "missables-endings", title: "Missables and endings", level: 2 },
   { id: "sources", title: "Sources & Disclaimer", level: 1 },
 ];
 
@@ -77,74 +78,29 @@ const related = [
   },
 ];
 
-const gameFaq = [
+const faq = [
   {
-    question: "What is It Reaches?",
+    question: "How long is a full run, and where do you play it?",
     answer:
-      "A single-player first-person horror game played through a police body camera. You control officer Jason Thompson inside an abandoned hospital and its underground facilities. Developed by Emberflight Games.",
+      "Full-game walkthrough footage runs roughly 4.5 hours across five community-reported chapters. It Reaches is a single-player game on Steam, released May 17, 2026.",
   },
   {
-    question: "When was It Reaches released?",
-    answer: "May 17, 2026, on Steam.",
-  },
-  {
-    question: "Is It Reaches multiplayer?",
-    answer: "No. It is a single-player game.",
-  },
-  {
-    question: "How long is It Reaches?",
+    question: "Where do verified puzzle codes live?",
     answer:
-      "Full-game walkthrough footage runs roughly 4.5 hours. Your time will vary with exploration and deaths.",
+      "Verified codes are published on https://itreachesguide.com/puzzles. A puzzle without a checked solution says so instead of guessing a code.",
+  },
+  {
+    question:
+      "Which achievements are missable, and where are the unlock conditions?",
+    answer:
+      "The five family-collectible achievements and Fully Upgraded are missable. Save before leaving The Sewer and The Sewer Hideout. Unlock conditions for all 20 are on https://itreachesguide.com/achievements. What is he made of?!, Forgiveness, Rest in Pieces, and Early Grave have hidden descriptions and unverified conditions.",
+  },
+  {
+    question: "What is confirmed about endings and family collectibles?",
+    answer:
+      "The number of endings and their conditions are not officially confirmed. See https://itreachesguide.com/endings. The five family items are missable; which chapter each is in is listed at https://itreachesguide.com/collectibles.",
   },
 ];
-
-const progressionFaq = [
-  {
-    question: "How many chapters are in It Reaches?",
-    answer:
-      "Five chapters are visible in full-game walkthrough footage: The Hospital, The Basement, The Sewer, The Sewer Hideout, and The Organism. Community-reported, not officially confirmed.",
-  },
-  {
-    question: "Is there chapter select?",
-    answer:
-      "Unknown. Not confirmed in official sources. Use multiple manual save slots before chapter transitions.",
-  },
-  {
-    question: "How do I save?",
-    answer:
-      "Manual saves are available in-game. The exact save-point rules are not officially documented — save often and keep separate slots.",
-  },
-  {
-    question: "How many endings does It Reaches have?",
-    answer:
-      "Unknown. The number of endings and their conditions are not officially confirmed. See the Endings page for what is actually known.",
-  },
-];
-
-const completionFaq = [
-  {
-    question: "How many achievements are in It Reaches?",
-    answer:
-      "20 Steam achievements. Names, descriptions, and global unlock rates are official data.",
-  },
-  {
-    question: "Can achievements be missed?",
-    answer:
-      "Yes. The five family collectibles and Fully Upgraded are missable. Save before leaving The Sewer and The Sewer Hideout.",
-  },
-  {
-    question: "Which achievements are hidden?",
-    answer:
-      "What is he made of?!, Forgiveness, Rest in Pieces, and Early Grave have hidden descriptions on Steam. Their unlock conditions are unverified — we do not guess.",
-  },
-  {
-    question: "Where do I find a specific collectible?",
-    answer:
-      "The Collectibles page lists which chapter each of the five family items is in. Exact pickup points are added after footage verification.",
-  },
-];
-
-const faq = [...gameFaq, ...progressionFaq, ...completionFaq];
 
 export default function FAQPage() {
   return (
@@ -159,52 +115,116 @@ export default function FAQPage() {
     >
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
-          It Reaches is a single-player bodycam horror game by Emberflight Games,
-          released on Steam May 17, 2026. Five chapters are visible in walkthrough
-          footage, with 20 Steam achievements. Answers below cite their evidence
-          level; anything unconfirmed is marked Unknown.
+          It Reaches is a single-player Steam horror game of about 4.5 hours,
+          with five community-reported chapters and 20 achievements. Puzzle
+          codes, unlock conditions, missables, and endings are answered below
+          and linked to the matching guide. Anything unconfirmed is marked
+          Unknown.
         </QuickAnswer>
       </section>
 
-      <section id="game" className="mb-12">
+      <section id="basics" className="mb-12 scroll-mt-24">
         <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
-          The Game
+          Game basics
         </h2>
         <div className="space-y-6 text-on-surface-variant leading-relaxed">
-          {gameFaq.map((item, index) => (
-            <div key={index}>
-              <h3 className="font-headline-sm text-foreground mb-2">{item.question}</h3>
-              <p>{item.answer}</p>
-            </div>
-          ))}
+          <p>
+            Full-game walkthrough footage runs roughly 4.5 hours. Your time
+            will vary with exploration and deaths.
+          </p>
+          <p>
+            Five chapters are visible in that footage: The Hospital, The
+            Basement, The Sewer, The Sewer Hideout, and The Organism. The
+            chapter list is community-reported, not officially confirmed.
+          </p>
+          <p>
+            It Reaches is a single-player game on Steam, released May 17, 2026.
+            Emberflight Games developed it. You control officer Jason Thompson
+            through a police body camera inside an abandoned hospital and its
+            underground facilities.
+          </p>
+          <p>
+            Chapter select is not confirmed in official sources. Manual saves
+            are available in-game, but the exact save-point rules are not
+            officially documented — save often and keep separate slots before
+            chapter transitions.
+          </p>
         </div>
       </section>
 
-      <section id="progression" className="mb-12">
+      <section id="puzzles" className="mb-12 scroll-mt-24">
         <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
-          Chapters & Progression
+          Puzzles and codes
         </h2>
         <div className="space-y-6 text-on-surface-variant leading-relaxed">
-          {progressionFaq.map((item, index) => (
-            <div key={index}>
-              <h3 className="font-headline-sm text-foreground mb-2">{item.question}</h3>
-              <p>{item.answer}</p>
-            </div>
-          ))}
+          <p>
+            Verified puzzle codes are on the{" "}
+            <a href="/puzzles" className="text-primary hover:underline">
+              puzzles and codes page
+            </a>
+            . A page without a checked solution tells you where to look instead
+            of guessing a code.
+          </p>
+          <p>
+            Confirmed puzzle types are key retrieval, locked gates, cage locks,
+            code doors, valve or power routing, and other interactive objects.
+            Codes are usually in nearby documents, notes, whiteboards, or
+            environmental details within one or two rooms of the lock.
+          </p>
         </div>
       </section>
 
-      <section id="completion" className="mb-12">
+      <section id="achievements" className="mb-12 scroll-mt-24">
         <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
-          Achievements & Collectibles
+          Achievements
         </h2>
         <div className="space-y-6 text-on-surface-variant leading-relaxed">
-          {completionFaq.map((item, index) => (
-            <div key={index}>
-              <h3 className="font-headline-sm text-foreground mb-2">{item.question}</h3>
-              <p>{item.answer}</p>
-            </div>
-          ))}
+          <p>
+            It Reaches has 20 Steam achievements. Names, descriptions, and
+            global unlock rates are official data, and each unlock condition is
+            on the{" "}
+            <a href="/achievements" className="text-primary hover:underline">
+              achievements page
+            </a>
+            .
+          </p>
+          <p>
+            The five family-collectible achievements and Fully Upgraded are
+            missable. Save before leaving The Sewer and The Sewer Hideout.
+          </p>
+          <p>
+            What is he made of?!, Forgiveness, Rest in Pieces, and Early Grave
+            have hidden descriptions on Steam. Their unlock conditions are
+            unverified — we do not guess.
+          </p>
+        </div>
+      </section>
+
+      <section id="missables-endings" className="mb-12 scroll-mt-24">
+        <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
+          Missables and endings
+        </h2>
+        <div className="space-y-6 text-on-surface-variant leading-relaxed">
+          <p>
+            The five family collectibles are missable: two in The Sewer and
+            three in The Sewer Hideout. The{" "}
+            <a href="/collectibles" className="text-primary hover:underline">
+              collectibles page
+            </a>{" "}
+            lists which chapter each item is in. Exact pickup points are added
+            after footage verification.
+          </p>
+          <p>
+            The number of endings is not officially confirmed. The{" "}
+            <a href="/endings" className="text-primary hover:underline">
+              endings page
+            </a>{" "}
+            states what is known and does not guess unlock conditions.
+          </p>
+          <p>
+            Whether collectibles change the ending is unverified. No official
+            source confirms a collectible effect on the outcome.
+          </p>
         </div>
       </section>
 
