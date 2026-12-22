@@ -159,7 +159,23 @@ export default function PuzzlesPage() {
           >
             reach walkthrough
           </a>{" "}
-          for chapter-by-chapter progression and objectives.
+          for chapter-by-chapter progression and objectives. Stuck on the Chapter 3
+          keycode door? The{" "}
+          <a
+            href="/puzzles/sewer-door-code"
+            className="text-primary hover:underline"
+          >
+            sewer door code
+          </a>{" "}
+          page lists both code halves and the full clue chain, and our{" "}
+          <a
+            href="/walkthrough/reach-loesung"
+            className="text-primary hover:underline"
+          >
+            it reaches lösung (deutsch)
+          </a>{" "}
+          walkthrough condenses all five chapters, codes, and collectibles into one
+          German-language solution page.
         </p>
       </section>
 
