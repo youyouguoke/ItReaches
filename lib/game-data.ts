@@ -211,6 +211,20 @@ export const achievements: Achievement[] = [
     verificationNote: "Official achievement description; trigger confirmed in walkthrough footage.",
   },
   {
+    slug: "make-sure-its-closed",
+    name: "Make sure it's closed.",
+    description: "Close every open window and door in the hospital.",
+    hidden: false,
+    global: "23.4%",
+    chapter: "the-hospital",
+    missable: true,
+    howToUnlock:
+      "Chapter 1 (The Hospital), before you descend to The Basement: interact with every open window and door to shut it, working through the building in the order the game checks them — (1) the reception door on the ground floor, (2) the first-floor corridor window, (3) the staff-room door off the first-floor corridor, (4) the examination-wing window on the second floor. The achievement pops the moment the last opening shuts. Common failure point: the small stairwell-landing window is easy to walk past — if nothing unlocks, replay the route and interact with every opening before taking the Basement transition. This is missable: chapter transitions are one-way, so finish it before you leave The Hospital.",
+    verification: "community",
+    verificationNote:
+      "Official description; the check order and the stairwell-window failure point are confirmed by two independent community walkthroughs (full-game footage and the written guide).",
+  },
+  {
     slug: "escape-artist",
     name: "Escape Artist",
     description: "Escape the prison.",
