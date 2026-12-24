@@ -6,9 +6,9 @@ import { Article } from "@/types/article";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "It Reaches Lösung – reach lösung: Deutsche Komplettlösung (Alle Kapitel, Codes, Sammelobjekte)",
+  title: "reach lösung: Deutsche Komplettlösung – Alle Codes direkt (5861, 3752) auf einer Seite",
   description:
-    "Die reach lösung auf Deutsch: Quick Answers pro Kapitel, alle Rätsel-Codes (Kanaltür 5861, Maschinenraum 3752), Erfolge und Sammelobjekte auf einen Blick.",
+    "reach lösung auf Deutsch, komplett auf einer Seite: alle fünf Kapitel direkt beantwortet, alle Rätsel-Codes (5861, 3752, Käfig-Schloss), Erfolge und Sammelobjekte — ohne Umwege.",
   alternates: {
     canonical: "https://itreachesguide.com/walkthrough/reach-loesung",
   },
@@ -49,6 +49,7 @@ const toc = [
   { id: "raetsel-codes", title: "Alle Rätsel-Codes", level: 1 },
   { id: "erfolge", title: "Erfolge-Übersicht", level: 1 },
   { id: "sammelobjekte", title: "Sammelobjekte", level: 1 },
+  { id: "suchvarianten", title: "Suchvarianten (Deutsch)", level: 1 },
   { id: "weiterfuehrende-links", title: "Weiterführende Links", level: 1 },
   { id: "sources", title: "Sources & Disclaimer", level: 1 },
 ];
@@ -387,6 +388,21 @@ export default function ReachLoesungPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section id="suchvarianten" className="mb-14 scroll-mt-24">
+        <h2 lang="de" className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
+          Diese Seite löst reach — egal wie du suchst
+        </h2>
+        <p lang="de" className="text-on-surface-variant leading-relaxed">
+          Ob du nach <strong>reach lösung</strong>, <strong>it reaches lösung</strong>,{" "}
+          <strong>reach spiel lösung</strong>, <strong>it reaches Lösung deutsch</strong> oder{" "}
+          <strong>reach Komplettlösung</strong> suchst — diese Seite ist die deutsche
+          Komplettlösung für It Reaches: alle fünf Kapitel direkt beantwortet und alle
+          Rätsel-Codes auf dieser einen Seite. Zurück zur{" "}
+          <a href="/" className="text-primary hover:underline">Startseite</a> oder zum{" "}
+          <a href="/walkthrough" className="text-primary hover:underline">Walkthrough</a>.
+        </p>
       </section>
 
       <section id="weiterfuehrende-links" className="mb-16 scroll-mt-24">
