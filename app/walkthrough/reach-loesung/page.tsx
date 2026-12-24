@@ -6,9 +6,9 @@ import { Article } from "@/types/article";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "reach lösung: Deutsche Komplettlösung – Alle Codes direkt (5861, 3752) auf einer Seite",
+  title: "It Reaches Lösung (Deutsch): Alle Codes auf einer Seite",
   description:
-    "reach lösung auf Deutsch, komplett auf einer Seite: alle fünf Kapitel direkt beantwortet, alle Rätsel-Codes (5861, 3752, Käfig-Schloss), Erfolge und Sammelobjekte — ohne Umwege.",
+    "reach lösung auf Deutsch: alle fünf Kapitel, alle Rätsel-Codes (5861, 3752), Erfolge und Sammelobjekte — direkt auf einer Seite, ohne Umwege。",
   alternates: {
     canonical: "https://itreachesguide.com/walkthrough/reach-loesung",
   },
