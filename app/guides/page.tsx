@@ -14,7 +14,6 @@ import {
   getGuideCategories,
   getGuideStats,
   getGuideProgression,
-  getGuideFAQ,
   getGuideUpdatedDate,
   type GuideCategory,
 } from "@/lib/guides";
@@ -111,7 +110,6 @@ export default async function GuidesPage() {
   const categories = await Promise.resolve(getGuideCategories());
   const stats = await Promise.resolve(getGuideStats());
   const progression = await Promise.resolve(getGuideProgression());
-  const faq = await Promise.resolve(getGuideFAQ());
   const updated = await Promise.resolve(getGuideUpdatedDate());
 
   const grouped = categories.reduce<Record<string, GuideCategory[]>>(
