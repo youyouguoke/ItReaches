@@ -7,6 +7,7 @@ import { Hero } from "@/components/sections/Hero";
 import { GuideStats } from "@/components/sections/GuideStats";
 import { GameProgression } from "@/components/sections/GameProgression";
 import { GuideCard } from "@/components/cards/GuideCard";
+import { Button } from "@/components/ui/Button";
 import { FAQ } from "@/components/article/FAQ";
 import { QuickAnswer } from "@/components/article/QuickAnswer";
 import { SourcesAndDisclaimer } from "@/components/article/SourcesAndDisclaimer";
@@ -21,9 +22,9 @@ import { Map, Puzzle, Trophy, Skull, BookOpen, Award } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Guides | It Reaches Guide",
+  title: "It Reaches Trophy Guide — Codes, Achievements & Chapter Walkthroughs",
   description:
-    "Every It Reaches guide in one place: puzzles, achievements, collectibles, walkthrough, and endings — each claim labeled by evidence level.",
+    "The It Reaches trophy guide and full guide hub: every puzzle code, achievement, collectible, chapter walkthrough, and ending — each claim labeled by evidence level.",
   alternates: {
     canonical: "https://itreachesguide.com/guides",
   },
@@ -147,8 +148,8 @@ export default async function GuidesPage() {
       <Breadcrumb items={[{ title: "Home", href: "/" }, { title: "Guides" }]} />
 
       <Hero
-        title="Guides"
-        subtitle="The It Reaches guide hub that answers first and links second: the most-searched codes up top, then achievements, the chapter walkthrough, and endings — each claim labeled Verified, Community reported, or Unverified."
+        title="It Reaches Trophy Guide & Guides"
+        subtitle="The complete It Reaches trophy guide and game guide hub that answers first and links second: the most-searched codes up top, then achievements, the chapter walkthrough, and endings — each claim labeled Verified, Community reported, or Unverified."
         background="/images/hero.webp"
         features={[
           "Quick answers",
@@ -210,6 +211,27 @@ export default async function GuidesPage() {
                 place yourself in a chapter and see what to do next.
               </p>
             </QuickAnswer>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/achievements" variant="primary">
+                Trophy Guide &amp; Achievements
+              </Button>
+              <Button href="/puzzles" variant="secondary">
+                All Puzzle Codes
+              </Button>
+              <Button href="/walkthrough" variant="outline">
+                Chapter Walkthrough
+              </Button>
+              {chapters.map((chapter) => (
+                <Button key={chapter.href} href={chapter.href} variant="ghost">
+                  {chapter.name}
+                </Button>
+              ))}
+            </div>
+            <p className="text-sm text-on-surface-variant mt-4">
+              This page is the it reaches trophy guide overview: jump straight to the
+              achievements (trophies), every verified puzzle code, or the exact
+              chapter walkthrough you are playing — no extra clicks.
+            </p>
           </div>
         </Container>
       </section>
