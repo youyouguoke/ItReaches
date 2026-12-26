@@ -30,7 +30,7 @@ export function generateMetadata({ params }: PuzzlePageProps): Metadata {
     "sewer-door-code": {
       title: "It Reaches Sewer Door Code: 5861 (Both Halves + Locations)",
       description:
-        "The full code is 5861. Where both halves hide: 58** behind the maintenance-area shelf, **61 by the second red cyst. What the code room unlocks.",
+        "The It Reaches sewer password is 5861. The Chapter 3 sewer door code answer: 58** behind the maintenance-area shelf, **61 by the second red cyst. Full sewer code locations and what the code room unlocks.",
     },
   };
   const override = seoOverrides[puzzle.slug];
