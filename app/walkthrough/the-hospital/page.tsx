@@ -7,16 +7,16 @@ import { Article } from "@/types/article";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "It Reaches The Hospital Walkthrough - Chapter 1 Guide",
-  description: "The Hospital chapter walkthrough for It Reaches: objectives, key encounters, first puzzles, and collectible locations.",
+  title: "Hospital Walkthrough: It Reaches Chapter 1, Step by Step",
+  description: "Step-by-step hospital walkthrough for It Reaches Chapter 1: enter the hospital to earn Trespassing, learn the flashlight and body camera, collect the documents, then descend to The Basement.",
   alternates: {
     canonical: "https://itreachesguide.com/walkthrough/the-hospital",
   },
 };
 
 const article: Article = {
-  title: "It Reaches The Hospital Walkthrough - Chapter 1 Guide",
-  description: "The Hospital chapter walkthrough for It Reaches: objectives, key encounters, first puzzles, collectible locations, and DanQ8000 chapter timestamps.",
+  title: "Hospital Walkthrough: It Reaches Chapter 1, Step by Step",
+  description: "Step-by-step hospital walkthrough for It Reaches Chapter 1: enter the hospital to earn Trespassing, learn the flashlight and body camera, collect the documents, then descend to The Basement.",
   href: "https://itreachesguide.com/walkthrough/the-hospital",
   publishedDate: "2026-07-30",
   updatedDate: "2026-09-08",
@@ -92,7 +92,9 @@ export default function TheHospitalPage() {
     >
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
-          The Hospital is the opening chapter of It Reaches. It introduces officer Jason Thompson, the body camera perspective, and the abandoned hospital setting. You will earn the Trespassing achievement by entering the hospital building and encounter the first environmental puzzles before descending to The Basement.
+          <p>
+            The hospital walkthrough for It Reaches Chapter 1, step by step: you arrive as officer Jason Thompson, enter the abandoned hospital building to earn the Trespassing achievement, learn the body camera and flashlight controls, explore the opening floors to collect the hospital documents, and finish the chapter by reaching the transition point that leads down to The Basement.
+          </p>
         </QuickAnswer>
       </section>
 
@@ -137,8 +139,11 @@ export default function TheHospitalPage() {
 
       <section id="whats-next" className="mb-16 scroll-mt-24">
         <h2 className="font-headline-md text-foreground mb-6 border-b border-white/5 pb-2">
-          What&apos;s Next
+          What&apos;s Next: Chapter 1 Guides and Puzzles
         </h2>
+        <p className="mb-6 text-sm text-on-surface-variant leading-relaxed">
+          This page covers the It Reaches hospital walkthrough chapter by chapter. For the full chapter-by-chapter route including every chapter after Chapter 1, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>, and for the Chapter 2 prison escape and pistol recovery, follow the <a href="/walkthrough/the-basement" className="text-primary hover:underline">the basement chapter walkthrough</a>. If a hospital door or code has you stuck, the <a href="/puzzles" className="text-primary hover:underline">puzzles and codes hub</a> links each confirmed puzzle to its own page with its location and verified solution.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <a href="/walkthrough/the-basement" className="block p-6 bg-surface-container-low border border-white/5 hover:border-primary/30 transition-colors">
             <div className="text-[10px] uppercase tracking-widest font-label text-primary mb-2">Next Chapter</div>
@@ -152,7 +157,7 @@ export default function TheHospitalPage() {
           </a>
         </div>
         <p className="mt-6 text-sm text-on-surface-variant">
-          For the full chapter-by-chapter route, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>. The final chapter is covered in the{" "}
+          For the full chapter-by-chapter route, see the <a href="/walkthrough" className="text-primary hover:underline">reach walkthrough</a>. Chapter 2 continues in the <a href="/walkthrough/the-basement" className="text-primary hover:underline">the basement chapter walkthrough</a>, and the final chapter is covered in the{" "}
           <a href="/walkthrough/the-organism" className="text-primary hover:underline">the organism chapter walkthrough</a>.
         </p>
       </section>
