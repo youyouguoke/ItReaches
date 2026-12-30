@@ -15,10 +15,79 @@ type AnalyticsWindow = Window & {
 let scriptsInjected = false;
 
 /**
+ * Public production ids. Used only when settings do not already supply a vendor.
+ * Do not seed or overwrite site_settings from these values.
+ */
+const STATIC_PRODUCTION_TAGS: AnalyticsTags = {
+  ga4: "G-ST3BS5QF22",
+  gtm: "GTM-MJJZ9LRV",
+  plausible: {
+    src: "https://plausible.shipsolo.io/js/script.js",
+    domain: "itreachesguide.com",
+  },
+};
+
+function firstTagString(...values: unknown[]): string | undefined {
+  for (const value of values) {
+    if (typeof value !== "string") continue;
+    const trimmed = value.trim();
+    if (trimmed !== "") return trimmed;
+  }
+  return undefined;
+}
+
+/**
+ * Prefer settings, then build-time tags. Fill only missing Plausible, GA4, and
+ * GTM from static production ids. Never overwrite an existing value or invent
+ * a Cloudflare beacon token.
+ */
+function resolveAnalyticsTags(
+  remote: AnalyticsTags | null | undefined,
+  buildTime: AnalyticsTags | null | undefined
+): AnalyticsTags {
+  const ga4 = firstTagString(
+    remote?.ga4,
+    buildTime?.ga4,
+    STATIC_PRODUCTION_TAGS.ga4
+  );
+  const gtm = firstTagString(
+    remote?.gtm,
+    buildTime?.gtm,
+    STATIC_PRODUCTION_TAGS.gtm
+  );
+  const clarity = firstTagString(remote?.clarity, buildTime?.clarity);
+  const cloudflare = firstTagString(remote?.cloudflare, buildTime?.cloudflare);
+  const plausibleSrc = firstTagString(
+    remote?.plausible?.src,
+    buildTime?.plausible?.src,
+    STATIC_PRODUCTION_TAGS.plausible?.src
+  );
+  const plausibleDomain = firstTagString(
+    remote?.plausible?.domain,
+    buildTime?.plausible?.domain,
+    STATIC_PRODUCTION_TAGS.plausible?.domain
+  );
+
+  const resolved: AnalyticsTags = {};
+  if (ga4) resolved.ga4 = ga4;
+  if (gtm) resolved.gtm = gtm;
+  if (clarity) resolved.clarity = clarity;
+  if (cloudflare) resolved.cloudflare = cloudflare;
+  if (plausibleSrc || plausibleDomain) {
+    resolved.plausible = {};
+    if (plausibleSrc) resolved.plausible.src = plausibleSrc;
+    if (plausibleDomain) resolved.plausible.domain = plausibleDomain;
+  }
+  return resolved;
+}
+
+/**
  * Loads the site's analytics tags on production builds only.
  * Renders nothing; appends the vendor scripts to document.head.
  * Reads the D1-backed settings from the Worker's /api/_site/settings route,
  * falling back to the build-time settings passed from the server layout.
+ * Missing Plausible, GA4, and GTM ids come from static production constants
+ * when settings are unavailable, without overwriting configured tags.
  * Every vendor's bootstrap is ordinary code here, never script text.
  */
 export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
@@ -122,7 +191,9 @@ export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
     };
 
     const load = async () => {
-      let siteConfig: SiteSettings = { analyticsTags: tags };
+      // Settings are optional. A failed or empty response must not block tags
+      // or initialize GA4 more than once.
+      let remoteTags: AnalyticsTags | null | undefined;
       try {
         const response = await fetch("/api/_site/settings", {
           headers: { accept: "application/json" },
@@ -130,13 +201,13 @@ export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
         if (response.ok) {
           const remote = (await response.json()) as SiteSettings | null;
           if (remote && typeof remote === "object" && remote.analyticsTags) {
-            siteConfig = { ...siteConfig, analyticsTags: remote.analyticsTags };
+            remoteTags = remote.analyticsTags;
           }
         }
       } catch {
-        // fall back to the build-time settings
+        // settings unavailable: keep build-time tags and static production ids
       }
-      if (!cancelled) inject(siteConfig.analyticsTags);
+      if (!cancelled) inject(resolveAnalyticsTags(remoteTags, tags));
     };
 
     void load();
