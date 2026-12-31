@@ -22,12 +22,12 @@ type ExportedHandler<E> = {
   fetch: (request: Request, env: E, ctx?: unknown) => Response | Promise<Response>;
 };
 
-// Production CSP: the site's own scripts plus the analytics script/connect hosts.
+// Production CSP: the site's own scripts plus Plausible, GA4, GTM, and Clarity script/reporting hosts.
 const PRODUCTION_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://plausible.shipsolo.io https://static.cloudflareinsights.com",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms https://plausible.shipsolo.io https://cloudflareinsights.com",
-  "img-src 'self' data: blob: https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms https://plausible.shipsolo.io https://cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://plausible.shipsolo.io https://static.cloudflareinsights.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://scripts.clarity.ms https://*.clarity.ms",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms https://plausible.shipsolo.io https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://region1.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://*.clarity.ms https://b.clarity.ms https://c.bing.com",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms https://plausible.shipsolo.io https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://*.clarity.ms https://c.bing.com",
 ].join("; ");
 
 const RESERVED = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
