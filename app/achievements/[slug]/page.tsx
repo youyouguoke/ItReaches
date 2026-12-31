@@ -19,6 +19,15 @@ interface AchievementPageProps {
   params: { slug: string };
 }
 
+function splitUnlockSteps(howToUnlock: string): string[] {
+  const trimmed = howToUnlock.trim();
+  if (!trimmed) return [];
+  return trimmed
+    .split("\n")
+    .map((line) => line.trim().replace(/^(?:\d+[.)]\s*|-\s*)/, ""))
+    .filter(Boolean);
+}
+
 export function generateStaticParams() {
   return achievements.map((achievement) => ({ slug: achievement.slug }));
 }
@@ -43,6 +52,8 @@ export default function AchievementDetailPage({ params }: AchievementPageProps) 
   const linkedCollectible = collectibles.find(
     (c) => c.achievement === achievement.slug
   );
+  const chapterLabel = chapter?.name ?? chapterName(achievement.chapter);
+  const unlockSteps = splitUnlockSteps(achievement.howToUnlock);
 
   const article: Article = {
     title: `It Reaches ${achievement.name} Achievement`,
@@ -115,13 +126,99 @@ export default function AchievementDetailPage({ params }: AchievementPageProps) 
       <Track props={{ type: "achievement", slug: achievement.slug }} />
       <section id="quick-answer" className="mb-12 scroll-mt-24">
         <QuickAnswer title="Quick Answer" as="h2">
-          <p className="mb-2">
-            <strong>How to unlock:</strong> {achievement.howToUnlock}
-          </p>
-          <p className="text-on-surface-variant">
-            {achievement.description} Unlocked by {achievement.global} of
-            players.
-          </p>
+          {achievement.hidden ? (
+            <>
+              <p className="mb-2">
+                <strong>How to unlock:</strong> {achievement.howToUnlock}
+              </p>
+              <p className="text-on-surface-variant">
+                {achievement.description} Unlocked by {achievement.global} of
+                players.
+              </p>
+            </>
+          ) : (
+            <>
+              {linkedCollectible ? (
+                <p className="mb-3">
+                  <strong>{linkedCollectible.name}</strong> is in{" "}
+                  {chapter ? (
+                    <Link
+                      href={`/walkthrough/${chapter.slug}`}
+                      className="text-primary hover:underline"
+                    >
+                      {chapterLabel}
+                    </Link>
+                  ) : (
+                    chapterLabel
+                  )}
+                  .
+                </p>
+              ) : null}
+              <p className="mb-2">
+                <strong>How to unlock:</strong>
+              </p>
+              <ol className="list-decimal list-inside space-y-2 mb-3">
+                <li>
+                  Go to{" "}
+                  {chapter ? (
+                    <Link
+                      href={`/walkthrough/${chapter.slug}`}
+                      className="text-primary hover:underline"
+                    >
+                      {chapterLabel}
+                    </Link>
+                  ) : (
+                    chapterLabel
+                  )}
+                  .
+                </li>
+                {unlockSteps.map((step, index) => (
+                  <li key={index}>{step}</li>
+                ))}
+                {linkedCollectible ? (
+                  <li>
+                    The achievement pops when you collect {linkedCollectible.name}.
+                  </li>
+                ) : null}
+                {achievement.missable === true ? (
+                  <li>
+                    Finish this before you leave {chapterLabel}. If you leave
+                    the chapter before you do this, you miss it.
+                  </li>
+                ) : null}
+                <li>
+                  If it does not unlock, reload your last save before the
+                  chapter transition and repeat the step above.
+                </li>
+              </ol>
+              {achievement.verification !== "verified" ? (
+                <p className="mb-2 text-on-surface-variant">
+                  {achievement.verificationNote}
+                </p>
+              ) : null}
+              <p className="text-on-surface-variant">
+                {achievement.description} Unlocked by {achievement.global} of
+                players.
+              </p>
+              <p className="mt-3 text-sm">
+                {chapter ? (
+                  <Link
+                    href={`/walkthrough/${chapter.slug}`}
+                    className="text-primary hover:underline"
+                  >
+                    {chapterLabel} walkthrough
+                  </Link>
+                ) : null}
+                {chapter ? " and " : null}
+                <Link
+                  href="/achievements"
+                  className="text-primary hover:underline"
+                >
+                  all achievements
+                </Link>
+              </p>
+            </>
+          )}
         </QuickAnswer>
       </section>
 
@@ -178,14 +275,44 @@ export default function AchievementDetailPage({ params }: AchievementPageProps) 
         ) : (
           <ol className="list-decimal list-inside space-y-3 text-on-surface-variant leading-relaxed">
             <li>
-              Play to {chapterName(achievement.chapter).toLowerCase()} — this
-              achievement {achievement.missable === true ? "can be missed, so" : ""}{" "}
-              is tied to that part of the game.
+              Go to{" "}
+              {chapter ? (
+                <Link
+                  href={`/walkthrough/${chapter.slug}`}
+                  className="text-primary hover:underline"
+                >
+                  {chapterLabel}
+                </Link>
+              ) : (
+                chapterLabel
+              )}
+              .
+              {linkedCollectible ? (
+                <>
+                  {" "}
+                  {linkedCollectible.name} is in {chapterLabel}.
+                </>
+              ) : null}
             </li>
-            <li>{achievement.howToUnlock}</li>
+            {unlockSteps.map((step, index) => (
+              <li key={index}>{step}</li>
+            ))}
+            {linkedCollectible ? (
+              <li>
+                The achievement pops when you collect {linkedCollectible.name}.
+              </li>
+            ) : (
+              <li>{achievement.description}</li>
+            )}
+            {achievement.missable === true ? (
+              <li>
+                Finish this before you leave {chapterLabel}. If you leave the
+                chapter before you do this, you miss it.
+              </li>
+            ) : null}
             <li>
               If it does not unlock, reload your last save before the chapter
-              transition and check the related collectible or trigger above.
+              transition and check the related collectible or trigger.
             </li>
           </ol>
         )}
