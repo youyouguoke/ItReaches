@@ -384,7 +384,7 @@ export const achievements: Achievement[] = [
     chapter: "the-sewer-hideout",
     missable: true,
     howToUnlock:
-      "Found in the Sewer Hideout playground/sandbox area while working through the platform-switch sequence.",
+      "(1) In The Sewer Hideout, collect the Toy Carousel tied to Round and round we go. (2) Work through the platform-switch sequence — the Toy Carousel is found in the Sewer Hideout playground/sandbox area while working through the platform-switch sequence. (3) Collect the Toy Carousel; Round and round we go unlocks when you collect it. (4) You miss it if you leave the chapter: save before entering The Organism; this is the point of no return for chapter-specific cleanup. If you are missing collectibles, backtrack before the final transition. Official description and chapter confirmed; exact pickup point not yet cross-checked between sources.",
     verification: "community",
     verificationNote: "Official description and chapter confirmed; exact pickup point not yet cross-checked between sources.",
   },
