@@ -106,12 +106,36 @@ const platforms = [
   },
 ];
 
+const faq = [
+  {
+    question: "Is It Reaches on Steam?",
+    answer:
+      "Yes. It Reaches released on Steam for Windows on May 17, 2026, confirmed on the official Steam store page (App ID 4119360).",
+  },
+  {
+    question: "Is It Reaches on PS5?",
+    answer:
+      "There is no official announcement of a PS5 release. Some players report running It Reaches on PS5, but that is community-reported only — we do not print a PS5 release date.",
+  },
+  {
+    question: "Is It Reaches on Xbox?",
+    answer:
+      "No official announcement, Xbox Store listing, or release date exists in our sources. Any Xbox date seen elsewhere is speculation.",
+  },
+  {
+    question: "Is It Reaches on the Epic Games Store?",
+    answer:
+      "No official announcement, Epic listing, or release date exists in our sources. We do not guess one.",
+  },
+];
+
 export default function PlatformsPage() {
   return (
     <ArticleTemplate
       article={article}
       breadcrumb={breadcrumb}
       toc={toc}
+      faq={faq}
       related={related}
       verification="verified"
       heroImage={getHeroImage("walkthrough")}
