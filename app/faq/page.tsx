@@ -76,6 +76,13 @@ const related = [
     href: "/collectibles",
     tag: "Collectibles",
   },
+  {
+    title: "Platforms",
+    description: "Steam, PS5, Xbox and Epic release status, evidence-labeled.",
+    image: "/images/tips.webp",
+    href: "/platforms",
+    tag: "Platforms",
+  },
 ];
 
 const faq = [

@@ -47,6 +47,14 @@ export default async function HomePage() {
             walkthrough bundles all five chapters, every confirmed puzzle code, and
             the missable collectible checklist into one German-language solution page.
           </p>
+          <p className="text-sm text-on-surface-variant leading-relaxed">
+            Want to know where the game runs? Our{" "}
+            <a href="/platforms" className="text-primary hover:underline">
+              platforms and release status page
+            </a>{" "}
+            answers, per platform (Steam, PS5, Xbox, Epic), whether It Reaches is
+            released — every line labeled by evidence level.
+          </p>
         </div>
       </section>
     </>
