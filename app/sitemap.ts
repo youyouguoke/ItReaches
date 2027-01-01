@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/walkthrough/reach-loesung",
     "/endings",
     "/faq",
+    "/platforms",
     "/guides",
     "/privacy",
     "/terms",
