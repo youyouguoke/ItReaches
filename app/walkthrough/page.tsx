@@ -494,6 +494,11 @@ export default function WalkthroughPage() {
           <QuickAnswer title="The Sewer — Quick Answer" as="h3">
             <p>
               The Sewer&apos;s keycode door opens with 5861 and the half-pipe alignment is solved with the button order 1, 4, 1, 3 — collect Son&apos;s Family Drawing and the Worn Football before the transition, because both are missable.{" "}
+              Need the full clue chain? See the{" "}
+              <a href="/puzzles/sewer-door-code" className="text-primary hover:underline">
+                sewer door code
+              </a>{" "}
+              page.{" "}
               <a href="/walkthrough/the-sewer" className="text-primary hover:underline">
                 Full Sewer route
               </a>
